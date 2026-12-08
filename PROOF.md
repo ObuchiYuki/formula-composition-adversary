@@ -434,7 +434,7 @@ Theorem numbers refer to the version named in the entry.
 - [FMT23] Y. Filmus, O. Meir, A. Tal. Shrinkage under random projections, and cubic formula lower bounds for AC0. Theory of Computing 19(7) (2023), 1–51. doi:10.4086/toc.2023.v019a007. arXiv:2012.02210 (quotations from v3).
 - [GTT19] A. Gál, A. Tal, A. Trejo Nuñez. Cubic formula size lower bounds based on compositions with majority. ITCS 2019, LIPIcs 124, Article 35, pp. 35:1–35:13. doi:10.4230/LIPIcs.ITCS.2019.35.
 - [Hås98] J. Håstad. The shrinkage exponent of de Morgan formulas is 2. SIAM Journal on Computing 27(1) (1998), 48–64. doi:10.1137/S0097539794261556. (Theorem numbers refer to the author's version.)
-- [HFX] Y. Obuchi. Hazard-free De Morgan formulas and composition with parity. Research note, 2026. https://github.com/ObuchiYuki/hazard-free-xor-composition
+- [HFX] Y. Obuchi. Shrinkage of hazard-free De Morgan formulas, and composition with parity. Research note, 2026. Zenodo, doi 10.5281/zenodo.24968881. https://github.com/ObuchiYuki/hazard-free-xor-composition
 - [HLŠ07] P. Høyer, T. Lee, R. Špalek. Negative weights make adversaries stronger. STOC 2007, pp. 526–535. doi:10.1145/1250790.1250867. arXiv:quant-ph/0611054v2 (numbering refers to this version; it differs in arXiv v1).
 - [IKLLMS19] C. Ikenmeyer, B. Komarath, C. Lenzen, V. Lysikov, A. Mokhov, K. Sreenivasaiah. On the complexity of hazard-free circuits. Journal of the ACM 66(4) (2019), 1–20. doi:10.1145/3320123. Preliminary version: STOC 2018, pp. 878–889.
 - [IKS23] C. Ikenmeyer, B. Komarath, N. Saurabh. Karchmer–Wigderson games for hazard-free computation. ITCS 2023, LIPIcs 251, Article 74. doi:10.4230/LIPIcs.ITCS.2023.74.

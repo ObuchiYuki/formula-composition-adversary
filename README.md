@@ -3,9 +3,11 @@
 **For all non-constant f : {0,1}^k → {0,1} and g : {0,1}^m → {0,1}, the De Morgan formula size of the block composition satisfies L(f ◇ g) ≥ T′ / 2^{C√log₂(T′+1)} with T′ = L(f) · ADV_+(g)², where ADV_+ is the positive-weight adversary bound and C is an absolute constant; the same holds for hazard-free formula size.**
 
 [![verify](https://github.com/ObuchiYuki/formula-composition-adversary/actions/workflows/verify.yml/badge.svg)](https://github.com/ObuchiYuki/formula-composition-adversary/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24968885.svg)](https://doi.org/10.5281/zenodo.24968885)
 
 **Author:** Yuki Obuchi  
 **First published:** 2026-12-08  
+**DOI:** [10.5281/zenodo.24968885](https://doi.org/10.5281/zenodo.24968885) (all versions)  
 **Status:** research note (not peer-reviewed). The proofs are on paper only ([PROOF.md](PROOF.md)); there is no Lean formalization. [verify.py](verify.py) checks small instances, not the theorems.
 
 ## Setting
@@ -83,7 +85,7 @@ python3 verify.py --deep   # about 1-2 minutes
 
 Use GitHub's "Cite this repository" button, or see [CITATION.cff](CITATION.cff).
 
-> Yuki Obuchi. *Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function.* Research note, 2026. https://github.com/ObuchiYuki/formula-composition-adversary
+> Yuki Obuchi. *Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function.* Research note, 2026. Zenodo. https://doi.org/10.5281/zenodo.24968885. https://github.com/ObuchiYuki/formula-composition-adversary
 
 ## References
 
