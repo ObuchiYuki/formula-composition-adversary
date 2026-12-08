@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this result, please cite it as below."
+type: software
+title: "Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function"
+abstract: >-
+  For all non-constant Boolean functions f on k variables and g on m variables,
+  the De Morgan formula size of the block composition satisfies
+  L(f o g) >= T' / 2^{C sqrt(log2(T'+1))} with T' = L(f) ADV_+(g)^2, where
+  ADV_+ is the positive-weight adversary bound and C is an absolute constant;
+  the same holds for hazard-free formula size. Compared with Theorem 8.1 of
+  Filmus, Meir and Tal, the inner function is measured by ADV_+ instead of the
+  soft-adversary bound, and there is no factor in the number of outer
+  variables. For the inner functions XOR and Majority and standard formulas,
+  known bounds are stronger. The bounds do not go beyond cubic formula lower
+  bounds. Proofs on paper only (no Lean formalization). Developed with AI
+  assistance and checked by AI models of two families; not peer-reviewed.
+authors:
+  - given-names: Yuki
+    family-names: Obuchi
+version: 1.0.0
+date-released: 2026-12-08
+repository-code: "https://github.com/ObuchiYuki/formula-composition-adversary"
+url: "https://github.com/ObuchiYuki/formula-composition-adversary"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - formula size
+  - De Morgan formulas
+  - KRW conjecture
+  - block composition
+  - quantum adversary bound
+  - hazard-free formulas
+  - shrinkage

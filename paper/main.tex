@@ -1,0 +1,40 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function},
+  pdfauthor={Yuki Obuchi},
+  pdfsubject={A composition lower bound for De Morgan and hazard-free formula size with the inner function measured by the positive-weight adversary bound},
+  pdfkeywords={formula size, De Morgan formulas, KRW conjecture, block composition, quantum adversary bound, hazard-free formulas, shrinkage},
+  pdfcreator={LaTeX},
+}
+\sloppy
+\title{Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function}
+\author{Yuki Obuchi}
+\date{Research note, first published 2026-12-08\\ \small \url{https://github.com/ObuchiYuki/formula-composition-adversary}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{abstract.tex}
+
+\smallskip\noindent The results were developed with AI assistance and checked by AI models of two families. There is no Lean formalization; the proofs are on paper only. This note has not been peer-reviewed.
+\end{abstract}
+
+\input{body.tex}
+
+\section*{Verification}
+The statements and proofs of Theorems K1, K2, A and A$'$ were re-derived from scratch in independent adversarial checks by AI agents of the same model family as the derivers and in a cross-family check (Gemini by Google); the written note was checked in the same way. No human expert has reviewed the proofs, and the note is not peer-reviewed. There is no Lean formalization. The script \texttt{verify.py} in the repository checks small instances (formula sizes of tiny functions, explicit adversary matrices, the lemmas of Section~4 on small formulas, and the arithmetic), not the theorems.
+
+\section*{Acknowledgments}
+The argument was found, and its proofs, verifier and write-up were drafted and checked, with the help of AI assistants (Claude by Anthropic for drafting, proof search and checks; Gemini by Google for an independent cross-family check).
+
+\input{refs.tex}
+
+\vfill
+\noindent\small This note is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The accompanying code is MIT-licensed.
+\end{document}

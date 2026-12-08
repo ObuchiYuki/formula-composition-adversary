@@ -1,0 +1,75 @@
+{
+  "title": "Formula Size of Block Compositions and the Positive-Weight Adversary Bound of the Inner Function",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>For all non-constant Boolean functions f on k variables and g on m variables, the De Morgan formula size of the block composition satisfies L(f &#9671; g) &ge; T&prime; / 2<sup>C&radic;log<sub>2</sub>(T&prime;+1)</sup> with T&prime; = L(f)&middot;ADV<sub>+</sub>(g)<sup>2</sup>, where ADV<sub>+</sub> is the positive-weight adversary bound and C is an absolute constant; the same holds for hazard-free formula size. Compared with Theorem 8.1 of Filmus, Meir and Tal, the inner function is measured by ADV<sub>+</sub> instead of the soft-adversary bound, and there is no factor in the number of outer variables. For the inner functions XOR and Majority and standard formulas, known bounds are stronger. The bounds do not go beyond cubic formula lower bounds. The proofs are on paper only (no Lean formalization). Developed with AI assistance and checked by AI models of two families; not peer-reviewed.</p>",
+  "creators": [
+    {
+      "name": "Obuchi, Yuki"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "keywords": [
+    "formula size",
+    "De Morgan formulas",
+    "KRW conjecture",
+    "block composition",
+    "quantum adversary bound",
+    "hazard-free formulas",
+    "shrinkage"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.4086/toc.2023.v019a007",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1007/s00037-006-0212-7",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "10.1145/1250790.1250867",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.4230/LIPIcs.ITCS.2019.35",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-conferencepaper"
+    },
+    {
+      "identifier": "10.1145/3811821",
+      "relation": "cites",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/ObuchiYuki/hazard-free-xor-composition",
+      "relation": "cites",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/ObuchiYuki/formula-composition-adversary",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "references": [
+    "Y. Filmus, O. Meir, A. Tal. Shrinkage under random projections, and cubic formula lower bounds for AC0. Theory of Computing 19(7), 2023.",
+    "S. Laplante, T. Lee, M. Szegedy. The quantum adversary method and classical formula size lower bounds. Computational Complexity 15(2), 2006.",
+    "P. Hoyer, T. Lee, R. Spalek. Negative weights make adversaries stronger. STOC 2007.",
+    "A. Gal, A. Tal, A. Trejo Nunez. Cubic formula size lower bounds based on compositions with majority. ITCS 2019.",
+    "A. Tal. Shrinkage of De Morgan formulae by spectral techniques. FOCS 2014; ECCC TR14-048.",
+    "L. London Arazi, A. Shpilka. On the complexity of hazard-free formulas. ACM Transactions on Computation Theory 18(2), 2026."
+  ],
+  "version": "1.0.0"
+}

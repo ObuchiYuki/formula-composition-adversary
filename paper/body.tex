@@ -1,0 +1,424 @@
+\section{Introduction}
+
+\subsection{Setting}
+
+The block composition of $f : \{0,1\}^k \to  \{0,1\}$ and $g : \{0,1\}^m \to  \{0,1\}$ is $(f \diamond  g)(x_1, \dots , x_k) = f(g(x_1), \dots , g(x_k))$ on $k$ disjoint blocks of $m$ variables. Composing formulas gives $L(f \diamond  g) \le  L(f) \cdot  L(g)$. The conjecture of Karchmer, Raz and Wigderson \cite{KRW95}, in its formula size form, asks for a matching lower bound for all $f$ and $g$. In the words of \cite[Section 1.1.1]{FMT23}: ``It remains a major open challenge to settle the KRW conjecture.'' Lower bounds of the form $L(f \diamond  g) \gtrsim  L(f) \cdot  \mu (g)$ are known for particular inner functions and for particular measures $\mu (g) \le  L(g)$; Section 5 lists the ones we compared with.
+
+For hazard-free formulas (formulas that, evaluated in Kleene's three-valued logic on partially unknown inputs, output a Boolean value whenever it is determined by the known bits; \cite{IKLLMS19}, \cite{LS25}) the analogous question is stated as a conjecture in \cite{LS25}. For the inner function $\mathrm{XOR}_m$ it is treated in \cite{HFX}. The present note treats arbitrary inner functions, measured by the positive-weight adversary bound.
+
+\subsection{Results}
+
+\begin{itemize}
+\item \textbf{Theorem K2 (Section 3).} For standard De Morgan formulas: $L(f \diamond  g) \ge  T' / 2^{C\sqrt{\log_2 (T'+1)}}$ with $T' = L(f) \cdot  \mathrm{ADV}_+(g)^2$, for all non-constant $f$, $g$.
+\item \textbf{Theorem K1 (Section 3).} For hazard-free De Morgan formulas: $L_{\mathrm{hf}}(f \diamond  g) \ge  T / 2^{C\sqrt{\log_2 (T+1)}}$ with $T = L_{\mathrm{hf}}(f) \cdot  \mathrm{ADV}_+(g)^2$, for all non-constant $f$, $g$.
+\item Theorem A and Theorem A$'$ (Section 3). The depth-dependent statements from which K1 and K2 follow by balancing: if a formula with $s$ literal leaves and depth $d$ computes $f \diamond  g$, and $f$ is neither constant nor a literal, then $L(f) \le  d(d+1)s / (2\lambda ^2)$ for every positive adversary matrix of $g$ normalised as in Section 2.4 with norm $\lambda $; the same holds with $L_{\mathrm{hf}}$ for hazard-free formulas; and an expectation form for arbitrary formulas under the random projection of Section 4.2.
+\end{itemize}
+
+No external theorem is used in the proofs; the balancing step is the construction of Bonet and Buss \cite{BB94}, carried out with identities of the three-valued logic (Lemma 2.5, with proof; see also \cite{HFX}). The ingredients are known: the two-point projection and the shrinkage scheme of \cite{FMT23}, the spectral form of the adversary bound as a lower bound on formula size (\cite{LLS06}; proved here directly), the reversible Markov chain associated with a Perron eigenvector, the refinement principle and the three-valued balancing (Section 2.3; see also \cite{HFX}), and Bonet–Buss balancing \cite{BB94}. What the note adds is their combination, in which the number of blocks does not enter the bound for the two-literal event (Lemma 4.5).
+
+Relative to the statements we found in the literature (Section 5), the content of Theorem K2 is confined to two points: inner functions other than $\mathrm{XOR}_m$ and $\mathrm{Maj}_m$, measured by $\mathrm{ADV}_+(g)^2$; and the absence of the factor in the number of outer variables that is present in \cite[Theorem 8.1]{FMT23} ($k^4$ as stated, $k^2$ by a remark of the authors). For the inner functions $\mathrm{XOR}_m$ and $\mathrm{Maj}_m$ and standard formulas, the known theorems are stronger than Theorem K2, for $\mathrm{Maj}_m$ asymptotically (Section 5.3).
+
+\subsection{Relation to known results (summary; details in Section 5)}
+
+\begin{itemize}
+\item \cite[Theorem 8.1]{FMT23} has the same shape with $\mathrm{Adv}_s(g)^2$ and a factor $1/O(k^4)$ (their $m$ is our $k$). The authors remark that the factor can be improved to $k^2$ in their applications. Theorem K2 has $\mathrm{ADV}_+(g)^2 \ge  \mathrm{Adv}_s(g)^2$ and no factor in $k$; in Section 5.1 the comparison is made with the improved factor $k^2$ as well.
+\item For the inner function $\mathrm{XOR}_m$ and standard formulas, the composition is known up to a constant factor: $L(h \circ  \oplus _m) = \Theta (L(h) \cdot  m^2)$ for every $h$ \cite[Lemma 7.1]{Tal14} (see also \cite{Has98}, and \cite{DM18} for a proof by a different method with a larger loss). This is stronger than Theorem K2 with $g = \mathrm{XOR}_m$. For the inner function $\mathrm{Maj}_m$, \cite{GTT19} has a polylogarithmic loss, and is asymptotically stronger than Theorem K2 with $g = \mathrm{Maj}_m$. See Section 5.3.
+\item Without loss, $L(f \diamond  g) \ge  \mathrm{ADV}_+(f)^2 \cdot  \mathrm{ADV}_+(g)^2$ follows from the known composition property of the adversary bound (\cite[Theorem 12 and Corollary 14]{HLS07}) and $L \ge  \mathrm{ADV}_+^2$ (\cite[Theorem 24]{LLS06}). There the outer function is measured by $\mathrm{ADV}_+(f)^2 \le  k^2$; in Theorems K1 and K2 it is measured by $L_{\mathrm{hf}}(f)$, $L(f)$.
+\item For hazard-free formulas, apart from \cite{HFX} (inner $\mathrm{XOR}_m$), the composition results we found in the literature are depth lower bounds for monotone outer functions in \cite{LS25}.
+\end{itemize}
+
+\section{Preliminaries}
+
+\subsection{Formulas, size, depth}
+
+A De Morgan formula is a finite rooted binary tree whose internal nodes are labelled $\wedge $ or $\vee $ and whose leaves are labelled by literals $x_i$, $\bar{x}_i$ or by constants $0$, $1$. For a formula $F$:
+
+\begin{itemize}
+\item $s(F)$ is the number of literal leaves (constant leaves are not counted);
+\item $d(F)$ is the maximum number of internal gates on a path from the root to a leaf ($d(F) = 0$ for a one-leaf formula).
+\end{itemize}
+
+For a Boolean function $h$, $L(h)$ is the minimum of $s(F)$ over De Morgan formulas $F$ computing $h$. So $L(0) = L(1) = 0$, and for non-constant $h$ constant propagation ($0 \vee  X = X$, $1 \vee  X = 1$, $1 \wedge  X = X$, $0 \wedge  X = 0$) removes all constant leaves, so $L(h) \ge  1$ and $L(h)$ agrees with the standard definition without constant leaves (\cite[Definitions 2.1–2.2]{FMT23}). Constant propagation does not increase $s$ or $d$. Formulas with internal negations can be brought to this form without changing the number of leaves or the depth, by De Morgan's laws and double negation.
+
+We say that a Boolean function is a literal if it equals $x_i$ or $\bar{x}_i$ for some variable $i$.
+
+\subsection{Kleene's logic and hazard-free formulas}
+
+Let $K_3 = \{0, u, 1\}$. We use two orders on $K_3$.
+
+\begin{itemize}
+\item The truth order $0 < u < 1$, with $x \wedge  y = \min (x, y)$, $x \vee  y = \max (x, y)$, $\neg 0 = 1$, $\neg 1 = 0$, $\neg u = u$ (Kleene's strong three-valued logic). De Morgan's laws, double negation and the four constant-propagation rules are identities on $K_3$.
+\item The information order $\le _I$: $u \le _I 0$, $u \le _I 1$, and $0$, $1$ are incomparable; on $K_3^N$ it is taken coordinatewise.
+\end{itemize}
+
+For $\alpha  \in  K_3^N$ let $\mathrm{Res}(\alpha ) = \{x \in  \{0,1\}^N : \alpha  \le _I x\}$ (the Boolean completions of $\alpha $). For $h : \{0,1\}^N \to  \{0,1\}$ the hazard-free extension $\tilde{h} : K_3^N \to  K_3$ is $\tilde{h}(\alpha ) = b$ if $h(\mathrm{Res}(\alpha )) = \{b\}$, and $\tilde{h}(\alpha ) = u$ if $h(\mathrm{Res}(\alpha )) = \{0, 1\}$.
+
+A formula $F$, evaluated gate by gate in Kleene's logic, defines a function $K_3^N \to  K_3$. We write $F \le _I G$ if $F(\alpha ) \le _I G(\alpha )$ for all $\alpha  \in  K_3^N$, and $F =_3 G$ if $F(\alpha ) = G(\alpha )$ for all $\alpha  \in  K_3^N$. $F$ is a hazard-free formula for $h$ if $F(\alpha ) = \tilde{h}(\alpha )$ for all $\alpha  \in  K_3^N$. $L_{\mathrm{hf}}(h)$ is the minimum of $s(F)$ over hazard-free formulas $F$ for $h$. For non-constant $h$ this number is the same whether or not constant leaves are allowed, and equals $\mathrm{size}_F^u(h)$ of \cite{LS25}; for constant functions $L_{\mathrm{hf}}(0) = L_{\mathrm{hf}}(1) = 0$, realised by the one-leaf constant formulas. Always $L(h) \le  L_{\mathrm{hf}}(h)$.
+
+\subsection{Facts on Kleene's logic}
+
+The following facts are used below. They can also be found in \cite{HFX}; we include the proofs.
+
+\textbf{Fact 2.1 (monotonicity and soundness).} (a) $\wedge $, $\vee $, $\neg $ are monotone with respect to $\le _I$; hence every formula is $\le _I$-monotone in all its variables. (b) If a formula $F$ computes $h$ on Boolean inputs, then $F \le _I \tilde{h}$.
+
+\emph{Proof.} (a) $\neg u = u$ is below everything. If $x_1 \wedge  x_2 = 1$ then $x_1 = x_2 = 1$, and anything $\ge _I$ them is $1$; if $x_1 \wedge  x_2 = 0$ then some $x_j = 0$, and $0 \wedge  v = 0$ for all $v$; if $x_1 \wedge  x_2 = u$ there is nothing to show. $\vee $ is dual. (b) If $F(\alpha ) = b \in  \{0,1\}$, then for every $x \in  \mathrm{Res}(\alpha )$, $b = F(\alpha ) \le _I F(x) = h(x)$, so $h(x) = b$; hence $\tilde{h}(\alpha ) = b$. $\square$
+
+\textbf{Fact 2.2 (constant and literal subformulas).} If a formula $A$ computes, on Boolean inputs, a constant $c$ or a literal $\ell $, then $A \le _I c$, respectively $A \le _I \ell $.
+
+\emph{Proof.} The hazard-free extension of a constant is that constant, and that of a literal is the literal evaluated in $K_3$. Apply Fact 2.1(b). $\square$
+
+\textbf{Lemma R (refinement; see also \cite{HFX}).} Let $F$ be a De Morgan formula with $F = \tilde{h}$ on $K_3^N$, and let $G$ be obtained from $F$ by replacing pairwise non-nested subformulas $A_j$ by formulas $A'_j$ with $A_j \le _I A'_j$. Then $G = F = \tilde{h}$ on $K_3^N$. More generally, without any assumption on $F$, such a replacement gives $F \le _I G$ (context monotonicity).
+
+\emph{Proof.} Write $F = C[A_1, \dots , A_r]$. By Fact 2.1(a) the context $C$ is $\le _I$-monotone in the variables standing for the holes, so $F \le _I G$. If moreover $F = \tilde{h}$, then for Boolean $x$ the value $F(x) = h(x)$ is $\le _I$-maximal, so $G(x) = h(x)$; thus $G$ computes $h$, and $G \le _I \tilde{h} = F$ by Fact 2.1(b). Hence $G = F$ by antisymmetry. $\square$
+
+\textbf{Fact 2.3 (composition).} For $f : \{0,1\}^k \to  \{0,1\}$, $g : \{0,1\}^m \to  \{0,1\}$ and $X = (X_1, \dots , X_k) \in  (K_3^m)^k$: $\widetilde{(f \diamond  g)}(X) = \tilde{f}(\tilde{g}(X_1), \dots , \tilde{g}(X_k))$. For non-constant $f$, $g$: $L_{\mathrm{hf}}(f \diamond  g) \le  L_{\mathrm{hf}}(f) \cdot  L_{\mathrm{hf}}(g)$ and $L(f \diamond  g) \le  L(f) \cdot  L(g)$.
+
+\emph{Proof.} The blocks are disjoint, so $\mathrm{Res}(X) = \mathrm{Res}(X_1) \times  \dots  \times  \mathrm{Res}(X_k)$, and $g(\mathrm{Res}(X_i)) = \mathrm{Res}(\tilde{g}(X_i))$ for each $i$ by the definition of $\tilde{g}$. For the upper bounds take a minimal formula for $f$ and substitute a minimal formula for $g$ for its positive leaves, and the negation of that formula, brought to De Morgan form (swap $\wedge $ and $\vee $ and negate the literals; the number of leaves is unchanged), for its negated leaves. $\square$
+
+\textbf{Fact 2.4 (negating inputs).} For $c \in  \{0,1\}^k$ let $f^{(c)}(y) = f(y \oplus  c)$. Then $L(f^{(c)}) = L(f)$ and $L_{\mathrm{hf}}(f^{(c)}) = L_{\mathrm{hf}}(f)$.
+
+\emph{Proof.} Swap $y_i$ and $\bar{y}_i$ at the leaves for all $i$ with $c_i = 1$. With $\Phi _c : K_3^k \to  K_3^k$ applying $\neg $ in the coordinates with $c_i = 1$, $\mathrm{Res}(\Phi _c(\alpha )) = \Phi _c(\mathrm{Res}(\alpha ))$, so $\widetilde{(f^{(c)})} = \tilde{f} \circ  \Phi _c$, and the modified formula computes $F \circ  \Phi _c$ on $K_3^k$. $\square$
+
+\textbf{Lemma 2.5 (balancing with three-valued identities; after \cite{BB94}).} Every De Morgan formula $F_0$ without constant leaves and with $S \ge  1$ leaves has a formula $F$ with $F =_3 F_0$, $s(F) \le  S \cdot  2^{C_0\sqrt{\log_2 (S+1)}}$ and $d(F) \le  2^{C_0\sqrt{\log_2 (S+1)}}$, where $C_0 = 3$.
+
+\emph{Proof.} Step 1 (one-hole contexts). Let $C(z)$ be a formula in which the variable $z$ occurs at exactly one leaf, positively. Then $C(z) = C(0) \vee  (z \wedge  C(1))$ for all values in $K_3$ of $z$ and of the other variables. This is shown by induction along the path from the root to the leaf $z$, using that $(K_3, \wedge , \vee )$ is a distributive lattice with bottom $0$ and top $1$. For $C(z) = z$ the right side is $0 \vee  (z \wedge  1) = z$. If $C(z) = A \wedge  C_1(z)$, then $A \wedge  (C_1(0) \vee  (z \wedge  C_1(1))) = (A \wedge  C_1(0)) \vee  (z \wedge  A \wedge  C_1(1))$. If $C(z) = A \vee  C_1(z)$, then $(A \vee  C_1(0)) \vee  (z \wedge  (A \vee  C_1(1))) = A \vee  C_1(0) \vee  (z \wedge  A) \vee  (z \wedge  C_1(1))$, and $z \wedge  A$ is absorbed by $A$.
+
+\textbf{Step 2 (the recursion).} For every $\varepsilon  \in  (0, 1]$ and every formula $F_0$ without constant leaves and with $n \ge  1$ leaves there is a formula $F'$ without constant leaves with $F' =_3 F_0$, $s(F') \le  n^{1+\varepsilon }$ and $d(F') \le  3(1 + 2^{1/\varepsilon } \ln  n)$. Let $\gamma  = 2^{-1/\varepsilon } \le  1/2$, so $2\gamma ^\varepsilon  = 1$. Define $F'$ by recursion on $n$; for $n = 1$ put $F' = F_0$. Let $n \ge  2$. Starting at the root, move to a child as long as that child has more than $(1-\gamma )n$ leaves (at most one child does, since $\gamma  \le  1/2$). Let $D$ be the node where this stops. Then $D$ has more than $(1-\gamma )n \ge  1$ leaves, so $D = D_1 \circ  D_2$ is a gate whose children have at most $(1-\gamma )n$ leaves each, and the number of leaves outside $D$ is $r < \gamma n$. Write $F_0 = C[D]$. By Step 1, $F_0 =_3 C(0) \vee  ((D_1 \circ  D_2) \wedge  C(1))$. Propagate constants in $C(0)$ and $C(1)$; each becomes a constant or a formula without constant leaves with at most $r$ leaves. Apply the recursion to $D_1$, $D_2$ and to the non-constant ones among $C(0)$, $C(1)$, and propagate constants again. The result $F'$ satisfies $F' =_3 F_0$, and it has no constant leaves, because a formula without constant leaves outputs $u$ on the all-$u$ input and so $F_0$ is not constant on $K_3$. Size: with $a$, $b$ the numbers of leaves of $D_1$, $D_2$, by induction $s(F') \le  a^{1+\varepsilon } + b^{1+\varepsilon } + 2r^{1+\varepsilon } \le  (a + b)n^\varepsilon  + 2r(\gamma n)^\varepsilon  = (a + b + r)n^\varepsilon  = n^{1+\varepsilon }$. Depth: each level of the recursion adds at most $3$ to the depth and passes from $n$ leaves to pieces with at most $(1-\gamma )n$ leaves (note $r < \gamma n \le  (1-\gamma )n$); a level is entered only with at least $2$ leaves, so the number of levels is at most $1 + (\ln  n)/(-\ln (1-\gamma )) \le  1 + (\ln  n)/\gamma $.
+
+\textbf{Step 3 (conversion to the form stated).} For $S = 1$ take $F = F_0$, of depth $0$. For $S \ge  2$ let $\omega  = \sqrt{\log }_2 S \ge  1$ and apply Step 2 with $\varepsilon  = 1/\omega $. Then $s(F) \le  S^{1+\varepsilon } = S \cdot  2^{\omega }$ and $d(F) \le  3(1 + 2^{\omega } \ln  S) = 3 + 3 (\ln  2) \omega ^2 2^{\omega } \le  2^{3\omega }$. To see the last inequality, divide by $2^{\omega }$ and put $h(\omega ) = 4^{\omega } - 3(\ln  2)\omega ^2 - 3 \cdot  2^{-\omega }$. Then $h(1) = 2.5 - 3 \ln  2 > 0$, and for $\omega  \ge  1$, $h'(\omega ) = 2(\ln  2)(4^{\omega } - 3\omega ) + 3(\ln  2)2^{-\omega } > 0$, because $4^{\omega } - 3\omega $ equals $1$ at $\omega  = 1$ and has derivative $2(\ln  2)4^{\omega } - 3 \ge  8 \ln  2 - 3 > 0$. So $h(\omega ) > 0$ for all real $\omega  \ge  1$. Since $\omega  \le  \sqrt{\log_2 (S+1)}$, both bounds hold with $C_0 = 3$. $\square$
+
+Every step of the recursion is an identity on $K_3$, not only on $\{0,1\}$.
+
+In particular the balanced formula computes the same three-valued function, so it is hazard-free for $h$ if $F_0$ is, and it computes the same Boolean function.
+
+\subsection{The positive-weight adversary bound}
+
+Let $g : \{0,1\}^m \to  \{0,1\}$ be non-constant. A positive adversary matrix for $g$ is a real symmetric matrix $\Gamma $ indexed by $\{0,1\}^m \times  \{0,1\}^m$ such that
+
+\par\noindent 1. $\Gamma (a, b) \ge  0$ for all $a, b$;
+\par\noindent 2. $\Gamma (a, b) = 0$ whenever $g(a) = g(b)$ (in particular the diagonal is zero, and $\Gamma $ is a bipartite matrix between $g^{-1}(1)$ and $g^{-1}(0)$);
+\par\noindent 3. $\Gamma  \ne  0$.
+
+For $j \in  [m]$ let $D_j(a, b) = 1$ if $a_j \ne  b_j$ and $0$ otherwise. $\Gamma  \circ  D_j$ is the entrywise product, and $\| \cdot \| $ is the $\ell _2 \to  \ell _2$ operator norm. Define
+
+\[\mathrm{ADV}_+(g) = \max _\Gamma  \| \Gamma \|  / \max _{j \in  [m]} \| \Gamma  \circ  D_j\| \text{,}\]
+
+the maximum being over positive adversary matrices for $g$. This is the quantity $ADV(f) = \max _{\Gamma  \ge  0, \Gamma  \ne  0} \| \Gamma \|  / \max _i \| \Gamma  \circ  D_i\| $ of \cite[Definition 1]{HLS07}.
+
+\textbf{Fact 2.6.} (a) The denominator is positive. (b) The maximum is attained. (c) $1 \le  \mathrm{ADV}_+(g) \le  \sqrt{C_0(g) \cdot  C_1(g)} \le  m$, where $C_0(g)$, $C_1(g)$ are the 0- and 1-certificate complexities of $g$.
+
+\emph{Proof.} (a) If $\Gamma  \circ  D_j = 0$ for all $j$, then $\Gamma (a, b) = 0$ for all $a \ne  b$, and the diagonal is zero by condition 2; so $\Gamma  = 0$. (b) Admissible matrices exist since $g$ is non-constant. The ratio is invariant under scaling by positive constants, and it is a continuous function on the intersection of the admissible set with the Frobenius unit sphere, which is compact and non-empty.
+
+(c) Lower bound: put $\Gamma (a_1, a_0) = \Gamma (a_0, a_1) = 1$ for one pair with $g(a_1) = 1$, $g(a_0) = 0$; then $\| \Gamma \|  = 1 = \max _j \| \Gamma  \circ  D_j\| $. Upper bound: fix for each $a \in  g^{-1}(1)$ a 1-certificate $S_1(a) \subseteq  [m]$ of size at most $C_1$, and for each $b \in  g^{-1}(0)$ a 0-certificate $S_0(b)$ of size at most $C_0$. For every pair $(a, b) \in  g^{-1}(1) \times  g^{-1}(0)$ there is $j \in  S_1(a) \cap  S_0(b)$ with $a_j \ne  b_j$. Hence for non-negative unit vectors $p$, $r$ supported on $g^{-1}(1)$, $g^{-1}(0)$,
+
+\[\langle p, \Gamma  r\rangle  \le  \sum _{j=1}^m \langle p \cdot  1_{j \in  S_1}, (\Gamma  \circ  D_j)(r \cdot  1_{j \in  S_0})\rangle  \le  (\max _j \| \Gamma  \circ  D_j\| ) \cdot  \sum _j \| p \cdot  1_{j \in  S_1}\| _2 \| r \cdot  1_{j \in  S_0}\| _2 \le  (\max _j \| \Gamma  \circ  D_j\| ) \cdot  \sqrt{C_1 \cdot  C_0}\text{,}\]
+
+by Cauchy–Schwarz over $j$ and $\sum _j \| p \cdot  1_{j \in  S_1}\| _2^2 \le  C_1 \| p\| _2^2$, and similarly for $r$. Since $\Gamma $ is non-negative and bipartite, $\| \Gamma \| $ is the maximum of $\langle p, \Gamma  r\rangle $ over such $p$, $r$. $\square$
+
+We also note: if $\Gamma $ is normalised so that $\max _j \| \Gamma  \circ  D_j\|  = 1$, then $\lambda  := \| \Gamma \|  \ge  1$, because $0 \le  \Gamma  \circ  D_j \le  \Gamma $ entrywise.
+
+\section{Statements}
+
+\textbf{Theorem K2 (standard De Morgan formulas).} There is an absolute constant $C > 0$ such that for all integers $k, m \ge  1$ and all non-constant Boolean functions $f : \{0,1\}^k \to  \{0,1\}$, $g : \{0,1\}^m \to  \{0,1\}$, the numbers $S' := L(f \diamond  g)$ and $T' := L(f) \cdot  \mathrm{ADV}_+(g)^2$ satisfy
+
+$T' \le  S' \cdot  2^{C\sqrt{\log_2 (S'+1)}}$, and therefore $L(f \diamond  g) \ge  T' / 2^{C\sqrt{\log_2 (T'+1)}}$.
+
+\textbf{Theorem K1 (hazard-free De Morgan formulas).} With the same absolute constant $C > 0$, for all integers $k, m \ge  1$ and all non-constant $f : \{0,1\}^k \to  \{0,1\}$, $g : \{0,1\}^m \to  \{0,1\}$, the numbers $S := L_{\mathrm{hf}}(f \diamond  g)$ and $T := L_{\mathrm{hf}}(f) \cdot  \mathrm{ADV}_+(g)^2$ satisfy
+
+$T \le  S \cdot  2^{C\sqrt{\log_2 (S+1)}}$, and therefore $L_{\mathrm{hf}}(f \diamond  g) \ge  T / 2^{C\sqrt{\log_2 (T+1)}}$.
+
+Here $\mathrm{ADV}_+(g) = \max _\Gamma  \| \Gamma \|  / \max _{j \in  [m]} \| \Gamma  \circ  D_j\| $ over non-zero real symmetric entrywise non-negative matrices $\Gamma $ with $\Gamma (a, b) = 0$ whenever $g(a) = g(b)$ (Section 2.4).
+
+\textbf{Theorem A (depth-dependent form).} Let $g : \{0,1\}^m \to  \{0,1\}$ be non-constant, let $\Gamma $ be a positive adversary matrix for $g$ with $\max _{j \in  [m]} \| \Gamma  \circ  D_j\|  \le  1$, and let $\lambda  := \| \Gamma \|  > 0$. Let $f : \{0,1\}^k \to  \{0,1\}$ be neither constant nor a literal. If a De Morgan formula $F$ with $s$ literal leaves and depth $d$ computes $f \diamond  g$ on $\{0,1\}^{km}$, then
+
+\[L(f) \le  d(d+1)s / (2\lambda ^2)\text{.}\]
+
+If moreover $F$ is a hazard-free formula for $f \diamond  g$, then $L_{\mathrm{hf}}(f) \le  d(d+1)s / (2\lambda ^2)$.
+
+\textbf{Theorem A$'$ (expectation form).} Let $g$, $\Gamma $, $\lambda $ be as in Theorem A, and let $F$ be an arbitrary De Morgan formula in the $km$ variables with $s$ literal leaves and depth $d$. Let $\pi $ be the block-independent random projection of Section 4.2. Then for every realisation of $\pi $ there is a De Morgan formula $G_\pi $ in $k$ variables that is Boolean-equivalent to $F|_\pi $ and satisfies $(F|_\pi )(y) \le _I G_\pi (y)$ at all $3^k$ points $y \in  K_3^k$ (when $F|_\pi $ is constant, $G_\pi $ is a single constant leaf, with $0$ literal leaves; otherwise $G_\pi $ has no constant leaves), and
+
+\[\mathbb{E}_\pi [s(G_\pi )] \le  d(d+1)s / (2\lambda ^2) + \sqrt{s} / \lambda \text{.}\]
+
+\textbf{Remark 3.1 (loss in terms of the factors).} Since $S \le  L_{\mathrm{hf}}(f) \cdot  L_{\mathrm{hf}}(g)$ (Fact 2.3), $\log_2 (S+1) \le  \log_2 (L_{\mathrm{hf}}(f)+1) + \log_2 (L_{\mathrm{hf}}(g)+1)$, so Theorem K1 also gives $L_{\mathrm{hf}}(f \diamond  g) \ge  L_{\mathrm{hf}}(f) \cdot  \mathrm{ADV}_+(g)^2 / 2^{C\sqrt{\log_2 (L_{\mathrm{hf}}(f)+1) + \log_2 (L_{\mathrm{hf}}(g)+1)}}$; similarly for $L$.
+
+\textbf{Remark 3.2 (equality in Theorem A).} For $k = 2$, $m = 1$, $g$ the identity ($\lambda  = 1$), $f = y_1 \wedge  y_2$ (or $y_1 \vee  y_2$) and $F$ the two-leaf formula ($s = 2$, $d = 1$), Theorem A reads $2 \le  1 \cdot  2 \cdot  2 / 2 = 2$.
+
+\textbf{Remark 3.3 (the constant).} The proof gives $C = 3C_0$ with $C_0$ the constant of Lemma 2.5, that is, $C = 9$. No attempt was made to reduce it, and nothing is claimed for parameters of practical size.
+
+\section{Proofs}
+
+Throughout, $g$, $\Gamma $, $\lambda $ are as in Theorem A: $\Gamma $ is a positive adversary matrix for $g$ with $\max _j \| \Gamma  \circ  D_j\|  \le  1$ and $\lambda  = \| \Gamma \|  > 0$.
+
+\subsection{The gate charge}
+
+Let $\Omega  = (\{0,1\}^m)^k$. Define the real symmetric matrix on $\Omega $
+
+\[W = \sum _{i=1}^k I^{\otimes (i-1)} \otimes  \Gamma  \otimes  I^{\otimes (k-i)}\text{,}\]
+
+where $I$ is the $2^m \times  2^m$ identity. Since the diagonal of $\Gamma $ is zero, $W(x, z)$ can be non-zero only if $x$ and $z$ differ in exactly one block $i$, and then $W(x, z) = \Gamma (x_i, z_i)$. For a Boolean function $h : \Omega  \to  \{0,1\}$ put
+
+\[M_h(x, z) = W(x, z) \cdot  1[h(x) \ne  h(z)]\text{.}\]
+
+\textbf{Lemma 4.1 (gate charge).} If $h$ is computed by a De Morgan formula with $s_h$ literal leaves, then $\| M_h\| ^2 \le  s_h$.
+
+\emph{Proof.} By induction on the formula.
+
+\par\noindent 1. Constant leaf: $M_h = 0$.
+\par\noindent 2. Literal leaf $h = x_{i,j}$ or $\bar{x}_{i,j}$: if $x$ and $z$ differ only in a block $\ell  \ne  i$, then $h(x) = h(z)$; so only the $i$-th term of $W$ survives, with the factor $D_j(x_i, z_i)$. That is, $M_h = I^{\otimes (i-1)} \otimes  (\Gamma  \circ  D_j) \otimes  I^{\otimes (k-i)}$, and $\| M_h\|  = \| \Gamma  \circ  D_j\|  \le  1$. Note that this does not depend on $k$.
+\par\noindent 3. Gate $h = a \wedge  b$: if $h$ is constant, $M_h = 0$. Otherwise let $\Omega _1 = h^{-1}(1)$, $\Omega _0 = h^{-1}(0)$. $M_h$ consists of the block $B_h$ with rows $\Omega _1$ and columns $\Omega _0$ and its transpose, so $\| M_h\|  = \| B_h\| $. Split the columns into $Z_a = \{z \in  \Omega _0 : a(z) = 0\}$ and $Z_b = \{z \in  \Omega _0 : a(z) = 1, b(z) = 0\}$. For $x \in  \Omega _1$ we have $a(x) = b(x) = 1$, so on $\Omega _1 \times  Z_a$, $B_h(x, z) = W(x, z) = M_a(x, z)$, and on $\Omega _1 \times  Z_b$, $B_h(x, z) = W(x, z) = M_b(x, z)$. Thus $B_h = [P_a | P_b]$ with $P_a$, $P_b$ submatrices of $M_a$, $M_b$, and
+
+\[\| M_h\| ^2 = \| B_h B_h^\top \|  = \| P_a P_a^\top  + P_b P_b^\top \|  \le  \| P_a\| ^2 + \| P_b\| ^2 \le  \| M_a\| ^2 + \| M_b\| ^2\text{.}\]
+
+For $h = a \vee  b$ split the rows $\Omega _1$ into $\{a(x) = 1\}$ and $\{a(x) = 0, b(x) = 1\}$ and argue in the same way. $\square$
+
+This proof uses only that $\Gamma $ is symmetric with zero diagonal and normalised; non-negativity is not used here. Non-negativity is used in Fact 2.6(c) and the note after it, in Lemma 4.3 and the definition of the chain (Section 4.2), and in Lemma 4.5(b).
+
+\textbf{Corollary 4.2.} $\mathrm{ADV}_+(g)^2 \le  L(g) \le  L_{\mathrm{hf}}(g)$.
+
+\emph{Proof.} For $k = 1$ and $h = g$, condition 2 on $\Gamma $ gives $M_g = \Gamma $; take $\Gamma $ attaining the maximum, normalised. $\square$
+
+This is the known fact that the square of the adversary bound is a lower bound on formula size (\cite[Theorem 24]{LLS06}).
+
+\subsection{The Perron vector and the projection}
+
+\textbf{Lemma 4.3 (Perron vector).} There is a vector $v \ge  0$ with $\| v\| _2 = 1$ and $\Gamma v = \lambda v$. With $\mathrm{Supp} = \{a : v(a) > 0\}$, $\Gamma (a, b) = \Gamma (b, a) = 0$ for all $a \in  \mathrm{Supp}$, $b \notin  \mathrm{Supp}$.
+
+\emph{Proof.} $\Gamma $ is symmetric, so there are $\mu  \in  \{\lambda , -\lambda \}$ and a real unit vector $\eta $ with $\Gamma \eta  = \mu \eta $ (since $\Gamma $ is bipartite, $-\lambda $ is always an eigenvalue as well, and $\lambda $ may have multiplicity larger than one; neither matters). Let $v(a) = |\eta (a)|$. Since $\Gamma  \ge  0$, for every $a$,
+
+\[(\Gamma v)(a) = \sum _b \Gamma (a, b)|\eta (b)| \ge  |\sum _b \Gamma (a, b)\eta (b)| = \lambda |\eta (a)| = \lambda v(a) \ge  0\text{.}\]
+
+Summing squares, $\| \Gamma v\| _2^2 \ge  \lambda ^2$; and $\| \Gamma v\| _2^2 \le  \lambda ^2\| v\| _2^2 = \lambda ^2$. Hence equality holds for every $a$, including the coordinates with $v(a) = 0$: $\Gamma v = \lambda v$. For $b \notin  \mathrm{Supp}$, $0 = \lambda v(b) = \sum _{a \in  \mathrm{Supp}} \Gamma (b, a)v(a)$ with all terms non-negative and $v(a) > 0$, so $\Gamma (b, a) = 0$. $\square$
+
+The chain. For $a \in  \mathrm{Supp}$ put $\mu (a) = v(a)^2$ and $P(a, b) = \Gamma (a, b)v(b) / (\lambda v(a))$ for $b \in  \{0,1\}^m$. Then $P(a, b) \ge  0$, $\sum _b P(a, b) = (\Gamma v)(a)/(\lambda v(a)) = 1$, and $P(a, b) = 0$ for $b \notin  \mathrm{Supp}$. The one-step joint distribution
+
+\[\nu (a, b) = \mu (a)P(a, b) = \Gamma (a, b)v(a)v(b) / \lambda \]
+
+is symmetric, $\nu (a, b) = \nu (b, a)$ (detailed balance), and $\nu (a, b) > 0$ implies $\Gamma (a, b) > 0$, hence $g(a) \ne  g(b)$. Since $\Gamma $ is bipartite the chain has period two; this plays no role, because only the one-step distribution $\nu $ is used below.
+
+The projection $\pi $. Independently for each block $i \in  [k]$ draw $(X_i, Z_i) \sim  \nu $. With new variables $y_1, \dots , y_k$, map each variable $x_{i,j}$ of block $i$ to the constant $X_{i,j}$ if $X_{i,j} = Z_{i,j}$, to $y_i$ if $(X_{i,j}, Z_{i,j}) = (0, 1)$, and to $\bar{y}_i$ if $(X_{i,j}, Z_{i,j}) = (1, 0)$. So under $y_i = 0$ block $i$ becomes $X_i$, and under $y_i = 1$ it becomes $Z_i$. For a formula $F$ in the $km$ variables, $F|_\pi $ is the formula in $y_1, \dots , y_k$ obtained by this substitution at the leaves. This is the projection of \cite[Lemma 7.6]{FMT23} with the pair distribution taken to be $\nu $ and with independent copies for the blocks.
+
+\subsection{The projection preserves the outer function}
+
+Let $c_i = g(X_i)$. On the support of $\nu $, $g(Z_i) = 1 - c_i$.
+
+\textbf{Lemma 4.4.} For every realisation of $\pi $:
+
+(a) if $F$ computes $f \diamond  g$, then $F|_\pi $ computes $f^{(c)}(y) = f(y_1 \oplus  c_1, \dots , y_k \oplus  c_k)$ on $\{0,1\}^k$;
+(b) if $F$ is a hazard-free formula for $f \diamond  g$, then $F|_\pi $ is a hazard-free formula for $f^{(c)}$, i.e. $(F|_\pi )(y) = \widetilde{(f^{(c)})}(y)$ for all $y \in  K_3^k$.
+
+\emph{Proof.} (a) For $y_i = 0$ block $i$ is $X_i$ and $g(X_i) = c_i = y_i \oplus  c_i$; for $y_i = 1$ it is $Z_i$ and $g(Z_i) = 1 - c_i = y_i \oplus  c_i$.
+
+(b) In this projection several coordinates of one block may be identified with the same $y_i$. For $y \in  K_3^k$ let $\pi (y) \in  K_3^{km}$ be the point obtained by the substitution; if $y_i = u$, the $r \ge  1$ coordinates in which $X_i$ and $Z_i$ differ are all $u$, and $\mathrm{Res}(\pi (y)_i)$ is a subcube with $2^r$ points, not only $\{X_i, Z_i\}$.
+
+\textbf{Step 1.} Since $\neg u = u$ and $\neg \neg t = t$ on $K_3$, induction on the tree gives $(F|_\pi )(y) = F(\pi (y))$ for all $y \in  K_3^k$.
+
+\textbf{Step 2.} $F(\pi (y)) = \widetilde{(f \diamond  g)}(\pi (y))$, and by Fact 2.3 this value is determined by the sets $g(\mathrm{Res}(\pi (y)_i)) \subseteq  \{0,1\}$.
+
+\textbf{Step 3.} If $y_i = 0$, $g(\mathrm{Res}(\pi (y)_i)) = \{c_i\}$; if $y_i = 1$, it is $\{1 - c_i\}$. If $y_i = u$, both $X_i$ and $Z_i$ belong to $\mathrm{Res}(\pi (y)_i)$, so $\{c_i, 1 - c_i\} = \{0, 1\} \subseteq  g(\mathrm{Res}(\pi (y)_i))$: the two endpoints already exhaust the two-element range, whatever $g$ does on the remaining $2^r - 2$ completions. So in all three cases $g(\mathrm{Res}(\pi (y)_i)) = \mathrm{Res}(y_i \oplus  c_i)$, with $u \oplus  c_i = u$.
+
+\textbf{Step 4.} Taking the product over the blocks, $(f \diamond  g)(\mathrm{Res}(\pi (y))) = f^{(c)}(\mathrm{Res}(y))$, hence $(F|_\pi )(y) = \widetilde{(f^{(c)})}(y)$. $\square$
+
+Step 3 uses that the pair $(X_i, Z_i)$ has different values of $g$. A projection along a pair with $g(a) = g(b)$ does not have this property (for $\mathrm{XOR}_2$ and the pair $01$, $10$ the projected formula outputs $u$ at $y = u$ while the projected function is the constant $1$); an adversary matrix puts no weight on such pairs.
+
+By Fact 2.4, $L(f^{(c)}) = L(f)$ and $L_{\mathrm{hf}}(f^{(c)}) = L_{\mathrm{hf}}(f)$.
+
+\subsection{Probability bounds}
+
+Let $w = v^{\otimes k}$, i.e. $w(x) = \prod _i v(x_i)$. Then $w \ge  0$, $\| w\| _2 = 1$, $\Pr [X = x] = w(x)^2$, and the support of $X$ is $\mathrm{Supp}^k$. For $x \in  \Omega $, $i \in  [k]$ and $z_i \in  \{0,1\}^m$ write $x^{[i\leftarrow z_i]}$ for $x$ with block $i$ replaced by $z_i$.
+
+Weight-transfer identity. For all $x \in  \mathrm{Supp}^k$, $i \in  [k]$, $z_i \in  \{0,1\}^m$:
+
+\[(\dagger )  w(x) \cdot  P(x_i, z_i) = (1/\lambda ) \cdot  W(x, x^{[i\leftarrow z_i]}) \cdot  w(x^{[i\leftarrow z_i]})\text{.}\]
+
+Indeed, for $z_i = x_i$ both sides are $0$; for $z_i \ne  x_i$, $W(x, x^{[i\leftarrow z_i]}) = \Gamma (x_i, z_i)$ and $w(x^{[i\leftarrow z_i]}) = w(x)v(z_i)/v(x_i)$.
+
+\textbf{Lemma 4.5 (probability bounds).} Let $h$, $A$, $B$ be subformulas of a formula in the $km$ variables, with $s_h$, $s_A$, $s_B$ literal leaves.
+
+(a) One literal: $\Pr _\pi [h|_\pi  is a literal] \le  \langle w, M_h w\rangle  / \lambda  \le  \| M_h\|  / \lambda  \le  \sqrt{s_h} / \lambda $.
+
+(b) Two literals: let $\mathrm{birth}(A, B)$ be the event that there are $i \ne  j$ such that $A|_\pi $, as a Boolean function, is a literal of $y_i$ and $B|_\pi $ is a literal of $y_j$. Then
+
+\[\Pr _\pi [\mathrm{birth}(A, B)] \le  \langle M_A w, M_B w\rangle  / \lambda ^2 \le  \| M_A\|  \| M_B\|  / \lambda ^2 \le  \sqrt{s_A s_B} / \lambda ^2 \le  (s_A + s_B) / (2\lambda ^2)\text{.}\]
+
+\emph{Proof.} (a) If $h|_\pi $ is a literal of $y_i$, then its values at $y = 0^k$ and $y = e_i$ differ, i.e. $h(X) \ne  h(X^{[i\leftarrow Z_i]})$. The events for different $i$ are disjoint. Multiplying ($\dagger$) by $w(x)$ and summing (for fixed $x$, the points $x^{[i\leftarrow z_i]}$ with $z_i \ne  x_i$ run without repetition over all $z$ with $W(x, z)$ possibly non-zero, and $w(x) = 0$ outside $\mathrm{Supp}^k$),
+
+\[\sum _{i=1}^k \Pr [h(X) \ne  h(X^{[i\leftarrow Z_i]})] = \sum _x \sum _i \sum _{z_i} w(x)^2 P(x_i, z_i) \cdot  1[h(x) \ne  h(x^{[i\leftarrow z_i]})] = \langle w, M_h w\rangle  / \lambda \text{,}\]
+
+an identity. Then use Cauchy–Schwarz and Lemma 4.1.
+
+(b) The events for different pairs $(i, j)$ are disjoint, and on the event for $(i, j)$ both $A(X) \ne  A(X^{[i\leftarrow Z_i]})$ and $B(X) \ne  B(X^{[j\leftarrow Z_j]})$ hold. No independence between $A$ and $B$ is assumed. Conditioned on $X = x \in  \mathrm{Supp}^k$, the transitions $Z_i$ and $Z_j$ of different blocks are independent. Write $w(x)^2 = w(x) \cdot  w(x)$ and apply ($\dagger$) once to each factor: with
+
+$\varphi _{A,i}(x) = (1/\lambda ) \sum _{z_i} M_A(x, x^{[i\leftarrow z_i]}) w(x^{[i\leftarrow z_i]})$, $\varphi _{B,j}(x) = (1/\lambda ) \sum _{t_j} M_B(x, x^{[j\leftarrow t_j]}) w(x^{[j\leftarrow t_j]})$,
+
+we get $\Pr [\mathrm{birth}(A, B)] \le  \sum _{x \in  \mathrm{Supp}^k} \sum _{i \ne  j} \varphi _{A,i}(x) \varphi _{B,j}(x)$. Since $\Gamma  \ge  0$ and $w \ge  0$, all $\varphi _{A,i}(x)$, $\varphi _{B,j}(x)$ are non-negative, so adding the diagonal terms $i = j$ and the terms with $x \notin  \mathrm{Supp}^k$ can only increase the sum. As $\sum _i \varphi _{A,i}(x) = (M_A w)(x)/\lambda $,
+
+\[\Pr [\mathrm{birth}(A, B)] \le  \sum _{x \in  \Omega } (\sum _i \varphi _{A,i}(x)) (\sum _j \varphi _{B,j}(x)) = \langle M_A w, M_B w\rangle  / \lambda ^2\text{.}\]
+
+The remaining inequalities are Cauchy–Schwarz, Lemma 4.1 and the arithmetic–geometric mean inequality. $\square$
+
+The number of blocks $k$ does not appear: the sum over $i \ne  j$ is absorbed into the sum defining $W$, whose pieces $M_A$, $M_B$ have norm at most $\sqrt{s_A}$, $\sqrt{s_B}$ independently of $k$. This is the point where the argument differs from the route through hiding projections in \cite{FMT23} (Section 5.1). Non-negativity of $\Gamma $ is used in Lemma 4.3 and in the definition of the chain (Section 4.2), and, within Lemma 4.5, exactly in the step that adds the diagonal terms.
+
+\subsection{The deterministic rewriting and the count}
+
+Let $F$ be a De Morgan formula in the $km$ variables with $s$ literal leaves and depth $d$; we may assume constants have been propagated (the propagated formula is $=_3$ to $F$, its projection is $=_3$ to $F|_\pi $, and $s$, $d$ do not increase). Fix a realisation of $\pi $. Call a node $p$ of $F$ simple if the subformula at $p$, projected by $\pi $, equals as a Boolean function a constant or a literal, and complex otherwise. All leaves are simple, so complex nodes are internal gates. Let $r$ be the root.
+
+\begin{itemize}
+\item If $r$ is simple: let $G_\pi $ be the corresponding single leaf (a constant, with $0$ literal leaves, or a literal, with $1$ literal leaf).
+\item If $r$ is complex: let $\mathcal{T}$ be the set of nodes reachable from $r$ through complex nodes only ($r \in  \mathcal{T}$). Replace every simple child of a node of $\mathcal{T}$ by the corresponding constant or literal leaf, and propagate constants. The result is $G_\pi $. Since the root is complex, $G_\pi $ is not a single constant, and it has no constant leaves.
+\end{itemize}
+
+\textbf{Lemma 4.6.} For every realisation of $\pi $:
+
+(a) $G_\pi $ is Boolean-equivalent to $F|_\pi $, and $(F|_\pi )(y) \le _I G_\pi (y)$ for all $y \in  K_3^k$;
+(b) if $F$ is a hazard-free formula for $f \diamond  g$, then $G_\pi $ is a hazard-free formula for $f^{(c)}$, so $s(G_\pi ) \ge  L_{\mathrm{hf}}(f)$; if $F$ computes $f \diamond  g$, then $G_\pi $ computes $f^{(c)}$, so $s(G_\pi ) \ge  L(f)$;
+(c) $s(G_\pi ) \le  (d + 1) \cdot  \#\{gates p = A op B of F at which \mathrm{birth}(A, B) occurs\} + 1[F|_\pi  is a literal]$.
+
+\emph{Proof.} (a) Boolean equivalence is clear. Each replaced subformula moves up in $\le _I$ by Fact 2.2; the replaced subformulas are pairwise non-nested; so $F|_\pi  \le _I G_\pi $ by context monotonicity (Lemma R), and constant propagation is $=_3$.
+
+(b) By Lemma 4.4, $F|_\pi $ is a hazard-free formula for $f^{(c)}$, respectively computes $f^{(c)}$. In the hazard-free case apply Lemma R to $F|_\pi  \le _I G_\pi $. Then use Fact 2.4.
+
+(c) If $r$ is simple this is immediate. Let $r$ be complex. Let $b_0$, $b_1$ be the numbers of nodes of $\mathcal{T}$ with exactly $0$, $1$ complex children. A node of $\mathcal{T}$ with no complex child has two simple children. If one of them were a constant, or both were literals of the same variable, the node itself would be a constant or a literal, hence simple. So both children are literals of different variables: $\mathrm{birth}$ occurs at this node, and it contributes at most $2$ literal leaves. A node of $\mathcal{T}$ with one complex child contributes at most $1$ literal leaf, and, descending inside $\mathcal{T}$ through complex children, it is a proper ancestor of a node counted by $b_0$. A node counted by $b_0$ is an internal gate of $F$, so it has at most $d - 1$ proper ancestors. Hence $b_1 \le  (d - 1)b_0$ and
+
+$s(G_\pi ) \le  2b_0 + b_1 \le  (d + 1)b_0$. $\square$
+
+Proof of Theorem A$'$. Take expectations in Lemma 4.6(c). By Lemma 4.5(b), for a gate $p = A op B$ with $s_p = s_A + s_B$ literal leaves below it, $\Pr [\mathrm{birth}(A, B)] \le  s_p / (2\lambda ^2)$. Each literal leaf has at most $d$ gates above it, so $\sum _p s_p \le  d \cdot  s$. By Lemma 4.5(a), $\Pr [F|_\pi  is a literal] \le  \sqrt{s} / \lambda $. Hence
+
+\[\mathbb{E}_\pi [s(G_\pi )] \le  (d + 1) \cdot  d \cdot  s / (2\lambda ^2) + \sqrt{s} / \lambda \text{.}\]
+
+The properties of $G_\pi $ are Lemma 4.6(a). $\square$
+
+Proof of Theorem A. Let $f$ be neither constant nor a literal. Then $f \diamond  g$ depends on at least two blocks, so $d \ge  1$; and for every realisation of $\pi $, $F|_\pi $ computes $f^{(c)}$, which is neither constant nor a literal, so the root is complex and the last term in Lemma 4.6(c) vanishes. By Lemma 4.6(b), $L(f) \le  s(G_\pi )$ for every $\pi $ (respectively $L_{\mathrm{hf}}(f) \le  s(G_\pi )$ in the hazard-free case). Taking expectations as above gives $L(f) \le  d(d+1)s / (2\lambda ^2)$, respectively $L_{\mathrm{hf}}(f) \le  d(d+1)s / (2\lambda ^2)$. $\square$
+
+\subsection{Balancing and arithmetic}
+
+Proof of Theorems K1 and K2. We write the hazard-free case; the case of $L$ is the same with $L$ in place of $L_{\mathrm{hf}}$ throughout. Let $f$, $g$ be non-constant. Take $\Gamma $ attaining the maximum in the definition of $\mathrm{ADV}_+(g)$, scaled so that $\max _j \| \Gamma  \circ  D_j\|  = 1$; then $\lambda  = \mathrm{ADV}_+(g) \ge  1$. Let $S = L_{\mathrm{hf}}(f \diamond  g) \ge  1$ and $T = L_{\mathrm{hf}}(f) \cdot  \mathrm{ADV}_+(g)^2 \ge  1$.
+
+Case 1: $f$ is a literal. Then $L_{\mathrm{hf}}(f) = 1$ and $f \diamond  g$ is $g(x_i)$ or its negation for some block $i \in  [k]$, so by Corollary 4.2, $T = \mathrm{ADV}_+(g)^2 \le  L_{\mathrm{hf}}(g) = L_{\mathrm{hf}}(f \diamond  g) = S$. Hence $T \le  S < S \cdot  2^{C\sqrt{\log_2 (S+1)}}$ for every $C > 0$.
+
+Case 2: $f$ is neither constant nor a literal. Apply Lemma 2.5 to a minimal hazard-free formula for $f \diamond  g$ (without constant leaves). We get a formula $F$ that is $=_3$ to it, hence a hazard-free formula for $f \diamond  g$, with $s(F) \le  S \cdot  2^{C_0\sqrt{\log_2 (S+1)}}$ and $d(F) \le  2^{C_0\sqrt{\log_2 (S+1)}}$. (For $L$, start from a minimal formula computing $f \diamond  g$; the balanced formula is Boolean-equivalent to it.) By Theorem A and $d(d+1)/2 \le  d^2$ for $d \ge  1$,
+
+\[L_{\mathrm{hf}}(f) \cdot  \lambda ^2 \le  d(F)^2 \cdot  s(F) \le  S \cdot  2^{3C_0\sqrt{\log_2 (S+1)}}\text{.}\]
+
+So $T \le  S \cdot  2^{C\sqrt{\log_2 (S+1)}}$ with $C = 3C_0$.
+
+The lower bound. If $S \ge  T$, then $S > T / 2^{C\sqrt{\log_2 (T+1)}}$ trivially. If $S < T$, then $\log_2 (S+1) < \log_2 (T+1)$, so $T \le  S \cdot  2^{C\sqrt{\log_2 (S+1)}} < S \cdot  2^{C\sqrt{\log_2 (T+1)}}$, i.e. $S > T / 2^{C\sqrt{\log_2 (T+1)}}$. $\square$
+
+\section{Comparison with known results}
+
+\subsection{Theorem 8.1 of Filmus, Meir and Tal}
+
+Notation. In \cite{FMT23} the outer function is $f : \{0,1\}^m \to  \{0,1\}$ and the inner function is $g : \{0,1\}^n \to  \{0,1\}$. So the $m$ in the quotations below is our $k$.
+
+\cite[Definition 7.3]{FMT23}: ``We define the soft-adversary bound of f, which we denote $\mathrm{Adv}_s$, to be the maximum of the quantity $sqrt( \min _{a\in supp(a), i\in [n]} 1/\Pr [a_i \ne  b_i | a = a] \cdot  \min _{b\in supp(b), i\in [n]} 1/\Pr [a_i \ne  b_i | b = b] )$ over all distributions (a, b) supported on $f^{-1}(1) \times  f^{-1}(0)$.''
+
+\cite[Theorem 8.1]{FMT23}: ``Let $f : \{0,1\}^m \to  \{0,1\}$ and $g : \{0,1\}^n \to  \{0,1\}$ be non-constant Boolean functions. Then, $L(f \diamond  g)^{1+O(1/\sqrt{\log } L(f\diamond g))} \ge  (1/O(m^4)) \cdot  L(f) \cdot  \mathrm{Adv}_s^2(g)$.''
+
+\cite[Remark 3.14]{FMT23}: ``Note that Theorem 3.12 loses a factor of m$^4$ compared to Theorem 3.6. While this loss might be large in general, it will be of no importance in our applications. The factor m$^4$ can be improved to m$^2$ in our actual applications, as discussed in Section 5.1. The following example shows that the loss of a factor of at least m$^2$ is necessary for Theorem 3.12.''
+
+Theorem K2 differs from Theorem 8.1, as stated, in two points.
+
+(i) The measure of the inner function. $\mathrm{Adv}_s(g) \le  \mathrm{ADV}_+(g)$ for every non-constant $g$ (Proposition 5.1 below; \cite[Remark 7.7]{FMT23} notes that the strong quantum adversary bound subsumes the soft version). The inequality can be strict (Section 5.2).
+
+(ii) The factor in the number of outer variables. Theorem 8.1 is stated with the factor $1/O(k^4)$; by the remark of the authors quoted above (and \cite[Remark 5.3]{FMT23} for the projections of their Section 8.1) it holds with $1/O(k^2)$, and we compare with this more favourable form. Theorem K2 has no factor in $k$. The exponent $1 + O(1/\sqrt{\log } L(f \diamond  g))$ in Theorem 8.1 and the factor $2^{C\sqrt{\log_2 (S'+1)}}$ in Theorem K2 are of the same type; both come from balancing. Consequently the inequality $T' \le  S' \cdot  2^{C\sqrt{\log_2 (S'+1)}}$ of Theorem K2, together with $\mathrm{Adv}_s \le  \mathrm{ADV}_+$, implies an inequality of the form stated in Theorem 8.1.
+
+Where the factor arises in \cite{FMT23}, and why it does not arise here. The proof of Theorem 8.1 joins $k$ independent copies of the $(1/\mathrm{Adv}_s(g))$-hiding projection of \cite[Lemma 7.6]{FMT23} and applies the shrinkage theorem for general $q$-hiding projections (\cite[Theorem 3.12]{FMT23}: ``Let $\varphi$ be a formula of size s and depth d, and let $\pi$ be a q-hiding projection. Then $E[L(\varphi |\pi )] = O(m^4\cdot q^2\cdot d^2\cdot s + m^2\cdot q\cdot \sqrt{s})$.''). That theorem is proved by converting a $q$-hiding projection into a $q'$-fixing projection with $q' = 4m^2q$ (\cite[Lemma 5.1]{FMT23}; $4mq$ for the projections of their Section 8.1 by \cite[Remark 5.3]{FMT23}), by composing with a random restriction of the new variables, and $q'$ enters squared. In the present proof the projection is not treated as a general hiding projection. The block structure is used twice: a literal $x_{i,j}$ picks up only the $i$-th summand of $W$ (Lemma 4.1, step 2), and the sum over pairs of blocks is bounded by an inner product (Lemma 4.5(b)). The example in \cite[Remark 3.14]{FMT23}, which shows that a loss of $m^2$ is necessary for general hiding projections, concerns a projection in which every input variable can be mapped to every new variable; it is not a product of independent projections of disjoint blocks. A finite instance: let $N = 32$, let $F$ be the balanced formula for $\mathrm{Parity}_N$ ($s = 1024$, $d = 10$), and let $\pi $ be the random projection of \cite[Example 3.11]{FMT23} with $n = N$ and $m = k = 16$: ``the projection $\pi$ chooses m distinct indices $i_1, \dots , i_m$ $\in$ [n] and m bits $\tau _1, \dots , \tau _m \in  \{0, 1\}$ uniformly at random, sets $\pi (x_{i_j}) = y_j^{\tau _j}$ for every j $\in$ [m], and sets all the other variables $x_i$ to random bits'' (so $x_{i_j}$ is mapped to $y_j$ or to $\bar{y}_j$ according to the bit $\tau _j$). It is shown there that this is a $1/(n - m + 1)$-hiding projection; here $q = 1/(N - k + 1) = 1/17$. For every realisation, $F|_\pi $ computes $\mathrm{XOR}_16$ or its negation, so $E[L(F|_\pi )] = L(\mathrm{XOR}_16) = 256$ (Khrapchenko's lower bound \cite{Khr71} and the balanced formula), whereas $d(d+1)s q^2/2 + \sqrt{s} \cdot  q = 56864/289 \approx  196.76$. So the inequality of Theorem A$'$, with its constants and without a factor in the number of new variables, fails for this non-block $q$-hiding projection; that a factor of at least $m^2$ is necessary in general is \cite[Remark 3.14]{FMT23}.
+
+\textbf{Proposition 5.1.} For every non-constant $g$, $\mathrm{Adv}_s(g) \le  \mathrm{ADV}_+(g)$.
+
+\emph{Proof.} Let $p$ be a distribution on $g^{-1}(1) \times  g^{-1}(0)$ with marginals $p_A$, $p_B$, and let $q_1 = \max _{a, i} \Pr [a_i \ne  b_i | a]$, $q_0 = \max _{b, i} \Pr [a_i \ne  b_i | b]$. Let $\Gamma $ be the symmetric bipartite matrix with block $p(a, b)/\sqrt{p_A(a) p_B(b)}$. Then $\langle \sqrt{p_A}, \Gamma  \sqrt{p_B}\rangle  = \sum  p(a, b) = 1$, so $\| \Gamma \|  \ge  1$; and by the Schur test with weights $\sqrt{p_A}$, $\sqrt{p_B}$, $\| \Gamma  \circ  D_j\|  \le  \sqrt{q_1 q_0}$ for every $j$. Hence $\mathrm{ADV}_+(g) \ge  1/\sqrt{q_1 q_0}$. $\square$
+
+\subsection{Functions with $\mathrm{Adv}_s(g)^2 < \mathrm{ADV}_+(g)^2$}
+
+For $s \ge  2$ let $h_s(x_1, \dots , x_s, y_1, \dots , y_s) = (x_1 \wedge  \dots  \wedge  x_s) \vee  (y_1 \vee  \dots  \vee  y_s)$ on $m = 2s$ variables. It is a read-once monotone formula, so $L(h_s) = L_{\mathrm{hf}}(h_s) = 2s$.
+
+\textbf{Proposition 5.2.} $\mathrm{ADV}_+(h_s)^2 = 2s = L(h_s)$ and $\mathrm{Adv}_s(h_s)^2 = s + 1 < 2s$.
+
+\emph{Proof.} Lower bound on $\mathrm{ADV}_+$. Let $b_i = (1^s \oplus  e_i, 0^s)$ for $i \in  [s]$ (zeros of $h_s$). Put weight $1$ on the pairs $(1^s, 0^s) \leftrightarrow  b_i$ and $(1^s \oplus  e_i, e_j) \leftrightarrow  b_i$ for $i, j \in  [s]$. Each $\Gamma  \circ  D_t$ is a partial matching, so its norm is $1$. The vector $v(b_i) = 1$, $v(1^s, 0^s) = s/\lambda $, $v(1^s \oplus  e_i, e_j) = 1/\lambda $ satisfies $\Gamma v = \lambda v$ with $\lambda  = s/\lambda  + s \cdot  (1/\lambda )$, i.e. $\lambda ^2 = 2s$. So $\mathrm{ADV}_+(h_s)^2 \ge  2s$, and $\mathrm{ADV}_+(h_s)^2 \le  L(h_s) = 2s$ by Corollary 4.2.
+
+Upper bound on $\mathrm{Adv}_s$. Let $p$ be a distribution on $h_s^{-1}(1) \times  h_s^{-1}(0)$. If the support of $p_A$ contains a point $a$ with $a_{y_j} = 1$ for some $j$, then, since $b_{y_j} = 0$ for every zero $b$, $q_1 = 1$; and for every $b$ in the support of $p_B$, choosing $i$ with $b_{x_i} = 0$, $\Pr [a_{x_i} = 1 | b] + \sum _{j=1}^s \Pr [a_{y_j} = 1 | b] \ge  1$, so $q_0 \ge  1/(s+1)$ and $1/(q_1 q_0) \le  s + 1$. If the support of $p_A$ is $\{(1^s, 0^s)\}$, then $q_0 = 1$ and $q_1 \ge  1/s$, so $1/(q_1 q_0) \le  s$.
+
+Lower bound on $\mathrm{Adv}_s$. The distribution that puts mass $1/(s(s+1))$ on each of the pairs $((1^s, 0^s), b_i)$ and $((1^s \oplus  e_i, e_j), b_i)$, $i, j \in  [s]$, has $q_1 = 1$ and $q_0 = 1/(s+1)$: conditioned on $b_i$, the point $a$ differs from $b_i$ in the coordinate $x_i$ with probability $1/(s+1)$ and in each coordinate $y_j$ with probability $1/(s+1)$. So $\mathrm{Adv}_s(h_s)^2 \ge  s + 1$. $\square$
+
+Computed small cases (for $\mathrm{Adv}_s$, a parametric family of linear programs: for fixed $(q_1, q_0)$ the constraints are linear in $p$; for $\mathrm{ADV}_+$, constructions and upper bounds): $\mathrm{Adv}_s(h_s)^2 = 3, 4$ and $\mathrm{ADV}_+(h_s)^2 = 4, 6$ for $s = 2, 3$, in agreement with Proposition 5.2; for $g = x_1 \wedge  (x_2 \vee  x_3)$, $\mathrm{Adv}_s^2 = 2 < 3 = \mathrm{ADV}_+^2 = L$; for $x_1 \wedge  \mathrm{OR}_{m-1}$ with $m = 3, 4, 5$, $\mathrm{Adv}_s^2 = 2, 3, 4$ and $\mathrm{ADV}_+^2 = 3, 4, 5$; for $\mathrm{Exact1}_3$, $\mathrm{Adv}_s^2 = 6$ (computed) and $\mathrm{ADV}_+^2 \ge  7$. For the last bound, the matrix with weight $1$ on the edges of the 3-cube between $g^{-1}(1)$ and $g^{-1}(0) \setminus \{111\}$ has $\max _j \| \Gamma  \circ  D_j\|  = 1$ (each $\Gamma  \circ  D_j$ consists of three pairwise disjoint edges) and $\| \Gamma \| ^2 = 7$ (the symmetric eigenvector gives $\lambda ^2 = 3 + 4$).
+
+So Theorem K2 applies with the full value $L(g)$ to inner functions such as $h_s$, for which the bound with $\mathrm{Adv}_s^2$ is smaller by the factor $2s/(s+1)$, which tends to $2$.
+
+Other values used as examples: $\mathrm{ADV}_+(\mathrm{XOR}_m) = m$ (the adjacency matrix of the $m$-cube is $m$-regular and each $\Gamma  \circ  D_j$ is a perfect matching; the upper bound is Fact 2.6(c)); $\mathrm{ADV}_+(\mathrm{AND}_m) = \sqrt{m}$ (the star between $1^m$ and the $m$ points of weight $m - 1$ has $\| \Gamma \|  = \sqrt{m}$ and $\| \Gamma  \circ  D_j\|  = 1$; the upper bound is Corollary 4.2 with $L(\mathrm{AND}_m) = m$); $\mathrm{ADV}_+(\mathrm{Maj}_m)^2 = (\lfloor m/2\rfloor  + 1) \cdot  \lceil m/2\rceil $ for every $m \ge  1$, where $\mathrm{Maj}_m(x) = 1$ if and only if more than $m/2$ of the inputs are $1$. Indeed, with $\theta  = \lfloor m/2\rfloor  + 1$, let $\Gamma $ be the matrix of the cube edges between the points of weight $\theta  - 1$ and the points of weight $\theta $. Every point of weight $\theta $ has $\theta $ neighbours and every point of weight $\theta  - 1$ has $m - \theta  + 1$ neighbours, so $\| \Gamma \|  = \sqrt{\theta (m - \theta  + 1)}$ (the all-ones vectors on the two sides give the lower bound, and the Schur test the upper bound), and each $\Gamma  \circ  D_j$ is a matching. The upper bound is Fact 2.6(c) with $C_1 = \theta $ and $C_0 = m - \theta  + 1$. In particular $m^2/4 \le  \mathrm{ADV}_+(\mathrm{Maj}_m)^2 \le  m^2$, and $\mathrm{ADV}_+(\mathrm{Maj}_3) = 2$, while $L(\mathrm{Maj}_3) = L_{\mathrm{hf}}(\mathrm{Maj}_3) = 5$.
+
+\subsection{Inner functions $\mathrm{XOR}_m$ and $\mathrm{Maj}_m$; other known statements}
+
+\begin{itemize}
+\item Inner $\mathrm{XOR}_m$, standard formulas. Here the composition is known up to a constant factor. \cite[Section 7]{Tal14}: ``The next lemma shows that the size of $h \circ  \oplus m$, where $\oplus m$ is the parity function on m variables, is equal, up to a constant factor, to the product of the formula sizes of h and $\oplus m$. Lemma 7.1. For any $h : \{0,1\}^r \to  \{0,1\}$, let f = $h \circ  \oplus m$, then $L(f) = \Theta (L(h) \cdot  L(\oplus m)) = \Theta (L(h) \cdot  m^2)$'' (quoted from the revised ECCC version; the same statement is \cite[Theorem 2.6]{Tal16}). The proof uses a random restriction that keeps one variable in each block. See also \cite[Section 1.1.1]{FMT23}: ``Håstad's result [23] and its improvement [56] show that the conjecture holds when the inner function g is the Parity function and the outer function f is any function.'' (these are \cite{Has98}, \cite{Tal14}). By a different method, Dinur and Meir \cite[Theorem 3.1]{DM18}, as quoted in \cite[Theorem 7.3]{LS25}: ``Let $f : \{0,1\}^k \to  \{0,1\}$ be a non-constant Boolean function. Then: $\mathrm{size}_F(f \diamond  \mathrm{XOR}_m) \ge  \mathrm{size}_F(f) \cdot  \mathrm{size}_F(\mathrm{XOR}_m) / 2^{\tilde{O}(\sqrt{k + \log  m})}$''. Theorem K2 with $g = \mathrm{XOR}_m$ gives $L(f \diamond  \mathrm{XOR}_m) \ge  L(f) \cdot  m^2 / 2^{C\sqrt{\log_2 (L(f)m^2+1)}}$. So for the inner function $\mathrm{XOR}_m$ and standard formulas the known theorem, with a constant loss, is stronger than Theorem K2, and Theorem K2 adds nothing in this case.
+\item Inner $\mathrm{Maj}_m$, standard formulas. Gál, Tal and Trejo Nuñez \cite[Theorem 3.1]{GTT19}: ``Let b, m $\in$ N and $h \in  B_b$ be non-constant. Then, $L(h \circ  \mathrm{Maj}_m) \ge  L(h) \cdot  m^2 / \mathrm{polylog}(b \cdot  m)$''; here $B_b$ is the set of Boolean functions on $b$ bits, so $b$ is the number of variables of $h$. Since $\mathrm{ADV}_+(\mathrm{Maj}_m)^2 \le  m^2$ (Fact 2.6(c); the exact value is in Section 5.2), the bound of Theorem K2 is at most $L(h) \cdot  m^2 / 2^{C\sqrt{\log_2 (T'+1)}}$ with $T' \ge  L(h) \cdot  m^2/4$. A function $h$ that depends on all its $b$ variables has $L(h) \ge  b$, so the loss $\mathrm{polylog}(b \cdot  m)$ is at most polylogarithmic in $L(h) \cdot  m$, while $2^{C\sqrt{\log_2 (T'+1)}}$ grows faster than every power of $\log (L(h) \cdot  m)$. (If $h$ does not depend on all its variables, apply \cite{GTT19} to $h$ as a function of the variables it depends on.) So for the inner function $\mathrm{Maj}_m$ and standard formulas the known theorem is asymptotically stronger than Theorem K2, as for $\mathrm{XOR}_m$.
+\item Inner $\mathrm{Maj}_m$, hazard-free formulas. From \cite{GTT19} and $L_{\mathrm{hf}} \ge  L$ one gets a lower bound on $L_{\mathrm{hf}}(f \diamond  \mathrm{Maj}_m)$ of the form $L(f) \cdot  m^2 / \mathrm{polylog}$, in which the outer function is measured by $L(f)$. Theorem K1 gives $L_{\mathrm{hf}}(f \diamond  \mathrm{Maj}_m) \ge  T / 2^{C\sqrt{\log_2 (T+1)}}$ with $T = L_{\mathrm{hf}}(f) \cdot  \mathrm{ADV}_+(\mathrm{Maj}_m)^2 \ge  L_{\mathrm{hf}}(f) \cdot  m^2/4$, in which the outer function is measured by $L_{\mathrm{hf}}(f)$ and the loss is larger.
+\item Outer function measured by the adversary bound. From $L \ge  \mathrm{ADV}_+^2$ (\cite[Theorem 24]{LLS06}) and the composition property of the positive adversary bound (\cite[Theorem 12 and Corollary 14]{HLS07}) one gets $L(f \diamond  g) \ge  \mathrm{ADV}_+(f)^2 \cdot  \mathrm{ADV}_+(g)^2$ without loss. For outer functions with $L(f)$ of the order of $\mathrm{ADV}_+(f)^2$ (for example $f = \mathrm{XOR}_k$, where $\mathrm{ADV}_+(f)^2 = k^2$ and $L(f) \le  4k^2$) this known bound is of the same order as the bounds of Theorems K1 and K2 and has no loss factor.
+\item Hazard-free formulas. London Arazi and Shpilka \cite{LS25} state two conjectures for all non-constant $f : \{0,1\}^n \to  \{0,1\}$ and $g : \{0,1\}^m \to  \{0,1\}$. In the numbering of arXiv v3 these are Conjecture 1.28 (``Hazard-Free KRW conjecture''), $\mathrm{depth}_F^u(f \diamond  g) \approx  \mathrm{depth}_F^u(f) + \mathrm{depth}_F^u(g)$, and Conjecture 1.29 (``Hazard-free strong KRW conjecture''), $\mathrm{size}_F^u(f \diamond  g) \approx  \mathrm{size}_F^u(f) \cdot  \mathrm{size}_F^u(g)$, with the footnote ``We use $\approx$ instead of $\ge$ as we can allow a less exact inequality''. In the journal version the same two conjectures are Conjectures 1.30 and 1.31; Conjecture 1.30 of arXiv v3 is a different conjecture (the monotone KRW conjecture), so below the numbers always refer to arXiv v3. \cite{LS25} prove depth lower bounds for compositions with monotone outer functions by rank arguments. The relation of Theorem K1 to Conjecture 1.29 is as follows (recall $L_{\mathrm{hf}} = \mathrm{size}_F^u$ for non-constant functions). Theorem K1 has $\mathrm{ADV}_+(g)^2$ where the conjecture has $\mathrm{size}_F^u(g)$, and $\mathrm{ADV}_+(g)^2 \le  \min (L(g), m^2) \le  \mathrm{size}_F^u(g)$ (Corollary 4.2, Fact 2.6(c)). So for general inner functions Theorem K1 is a different, weaker inequality, and Conjecture 1.29 does not follow; for example, for $g = \mathrm{PERM}_r$ on $m = r^2$ variables, $\mathrm{ADV}_+(g)^2 \le  m^2$ while $\mathrm{size}_F^u(g) \ge  2^{\Omega (\sqrt{m})}$ (Section 6(v)). For inner functions with $\mathrm{ADV}_+(g)^2 \ge  \mathrm{size}_F^u(g) / 2^{c_1\sqrt{\log_2 (\mathrm{size}_F^u(g)+1)}}$ for a constant $c_1$ (for example $\mathrm{XOR}_m$, $\mathrm{AND}_m$ and $h_s$, for which $\mathrm{ADV}_+(g)^2 \ge  \mathrm{size}_F^u(g)/4$), Remark 3.1 gives, for every non-constant $f$, $\mathrm{size}_F^u(f \diamond  g) \ge  \mathrm{size}_F^u(f) \cdot  \mathrm{size}_F^u(g) / 2^{(C + c_1)\sqrt{\log_2 (\mathrm{size}_F^u(f)+1) + \log_2 (\mathrm{size}_F^u(g)+1)}}$. This is a lower bound of the shape of Conjecture 1.29 for these inner functions, with the loss factor shown; whether a loss of this size is within the meaning of $\approx $ in \cite{LS25} is not addressed here. Nothing is claimed about Conjecture 1.28. For the inner function $\mathrm{XOR}_m$, see \cite{HFX} and Section 8.
+\end{itemize}
+
+\subsection{Range of the literature search}
+
+Searched. (a) \cite{FMT23} in full (arXiv v3, which matches the journal typesetting); \cite{LLS06} (arXiv v2), \cite{HLS07} (arXiv v1 and v2), \cite{Amb06} (arXiv v4) and a survey of the general adversary bound; \cite{GTT19}; \cite{LS25} (arXiv v3, and Sections 1.4 and 7 of the journal version); \cite{IKS23} (arXiv v2 and the ITCS version); \cite[Section 7]{Tal14} and \cite[Sections 2.1 and 4.3]{Tal16}. (b) The citing papers of \cite{FMT23}, \cite{DM18}, \cite{GTT19}, \cite{LS25}, \cite{IKS23}, \cite{LLS06} and of the STOC 2017 paper of Tal on formula lower bounds via the quantum method, as listed by two citation indices (in particular \cite{Mei23}). (c) The titles, and the excerpts of the abstracts shown in the yearly listings, of all ECCC reports of 2021–2026 (1361 reports). (d) Keyword searches of titles and abstracts on arXiv for 2024–2026. (e) Keyword searches in one repository of preprints outside arXiv and general web searches, including searches for short reports from 2026. Within this range we found no statement of the form of Theorem K1 or K2, no paper after \cite{FMT23} that improves or extends the formula size composition bound with the inner function measured by an adversary-type quantity, no lower bound on hazard-free formula size of compositions other than the depth bounds of \cite{LS25}, and no passage in which the extension of \cite[Theorem 8.1]{FMT23} to the positive-weight adversary bound, or the removal of the factor in the number of outer variables, is posed as a question.
+
+Not searched. The lists of citing papers in Google Scholar; the full abstracts and texts of the ECCC reports (full abstracts were opened for three reports only), and ECCC before 2021; full texts on arXiv, and the complete list of cs.CC titles for 2024–2026; the tables of contents of conference proceedings for 2024–2026; theses, lecture notes and authors' pages; the texts of the hits in the preprint repository (one record has been withdrawn and could not be read); the original paper of Špalek and Szegedy on adversary bounds; the conference version of \cite{HLS07}; the full texts of \cite{DM18}, of the journal version of \cite{Has98}, and of the conference version of \cite{Tal14}. Until this range is covered, the statement ``we are not aware of a published statement of this form'' is provisional.
+
+\section{Sanity checks}
+
+(i) The universal upper bound. By Corollary 4.2, $T' \le  L(f) \cdot  L(g)$ and $T \le  L_{\mathrm{hf}}(f) \cdot  L_{\mathrm{hf}}(g)$. So the lower bounds of Theorems K2 and K1, which are smaller than $T'$, $T$, never exceed the upper bounds $L(f \diamond  g) \le  L(f) \cdot  L(g)$ and $L_{\mathrm{hf}}(f \diamond  g) \le  L_{\mathrm{hf}}(f) \cdot  L_{\mathrm{hf}}(g)$.
+
+(ii) $f = \mathrm{XOR}_k$, $g = \mathrm{XOR}_m$. $\mathrm{XOR}_k \diamond  \mathrm{XOR}_m = \mathrm{XOR}_{km}$, and $L(\mathrm{XOR}_n) = L_{\mathrm{hf}}(\mathrm{XOR}_n)$ lies between $n^2$ and $4n^2$. So $T' \le  4k^2m^2 \le  4 \cdot  L(\mathrm{XOR}_{km})$: no contradiction. For Theorem A with $k = 2^a \ge  2$, $m = 2^b$, and the balanced formula ($s = k^2m^2$, $d = 2(a + b) \ge  2$): $k^2 \le  [d(d+1)/2] \cdot  k^2$. If the right side of Theorem A were $s/(2\lambda ^2)$, without the factor $d(d+1)$, it would read $4 \le  2$ at $k = 2$, $m = 1$.
+
+(iii) $g = \mathrm{AND}_m$, $f = \mathrm{OR}_k$. $\mathrm{OR}_k \diamond  \mathrm{AND}_m$ is a read-once formula on $km$ variables, so $L = L_{\mathrm{hf}} = km$, and $T = T' = k \cdot  m$.
+
+(iv) Monotone outer and inner functions. For monotone $f$, $L_{\mathrm{hf}}(f)$ equals the monotone formula size $L_+(f)$ (known: \cite{IKLLMS19} for circuits, \cite{Juk21}; see also \cite{HFX}). If $g$ is monotone as well, for example $g = \mathrm{AND}_m$ with $\mathrm{ADV}_+(g)^2 = m = L_{\mathrm{hf}}(g)$, then Theorem K1 gives $L_+(f \diamond  \mathrm{AND}_m) \ge  L_+(f) \cdot  m / 2^{C\sqrt{\log_2 (T+1)}}$, which agrees up to the loss with the upper bound $L_+(f) \cdot  m$.
+
+(v) A function with $L_{\mathrm{hf}}$ much larger than $L$. For $\mathrm{PERM}_r$ on $k = r^2$ variables (accepting exactly the permutation matrices), $L(\mathrm{PERM}_r) \le  2k^{3/2}$ while $L_{\mathrm{hf}}(\mathrm{PERM}_r) \ge  2^{\Omega (\sqrt{k})}$ (by the monotone depth lower bound for matching \cite{RW92}, applied to the upward closure of $\mathrm{PERM}_r$; see \cite{Juk21} and \cite{HFX}). Theorem K1 gives $L_{\mathrm{hf}}(\mathrm{PERM}_r \diamond  g) \ge  T / 2^{C\sqrt{\log_2 (T+1)}}$ with $T \ge  2^{\Omega (\sqrt{k})} \cdot  \mathrm{ADV}_+(g)^2$. The loss is smaller than every positive power of $T$, so this is not reachable by the trivial transfer $L_{\mathrm{hf}} \ge  L$ (as $L(\mathrm{PERM}_r \diamond  g) \le  2k^{3/2} \cdot  L(g)$), and it stays below the universal upper bound.
+
+(vi) $m = 1$. Then $\mathrm{ADV}_+(g) = 1$ and $S = L_{\mathrm{hf}}(f)$; Theorem A applied to a minimal formula reads $L_{\mathrm{hf}}(f) \le  d(d+1) \cdot  L_{\mathrm{hf}}(f)/2$, true for $d \ge  1$, with equality possible for $d = 1$ (Remark 3.2).
+
+(vii) $g = \mathrm{Maj}_3$, $f = \mathrm{Maj}_3$: with the 25-leaf, depth-6 formula obtained by composing 5-leaf formulas, Theorem A reads $5 \le  6 \cdot  7 \cdot  25 / (2 \cdot  4) = 131.25$.
+
+(viii) An inner function with a shortcut. For $g = x_1 \vee  \mathrm{XOR}_{m-1}(x_2, \dots , x_m)$ an adversary matrix supported on the subcube $x_1 = 0$ gives $\mathrm{ADV}_+(g) \ge  m - 1$. This is consistent: fixing variable 1 of every block to $0$ turns $f \diamond  g$ into $f \diamond  \mathrm{XOR}_{m-1}$.
+
+(ix) Small cases by computer. For $k = m = 2$ and all $14 \times  14$ pairs of non-constant $f$, $g$, the maximum of $L(f) \cdot  \mathrm{ADV}_+(g)^2 / L(f \diamond  g)$ is $1$, so even the inequality without the loss factor has no violation in this range (\texttt{verify.py} recomputes this, with exact formula sizes from an exhaustive search under \texttt{-{}-deep}). Further randomized and exhaustive small-case checks of Lemma 4.1, Lemma 4.4, Lemma 4.5, Lemma 4.6 and Theorem A found no violation; the ratio of $\Pr [\mathrm{birth}]$ to the bound $\langle M_A w, M_B w\rangle /\lambda ^2$ attains $1.0000$. These computations cover only small $k$, $m$ and say nothing about the constant $C$.
+
+\section{Limits}
+
+What this note does not claim, and where the argument stops.
+
+\begin{itemize}
+\item The cubic barrier. Since $\mathrm{ADV}_+(g) \le  m$ (Fact 2.6(c)), $T' \le  L(f) \cdot  m^2$. Combined with Andreev's argument the theorems cannot give formula lower bounds beyond cubic. This is the limit stated in \cite[Remark 8.6]{FMT23}: ``We note that our methods cannot prove formula lower bounds that are better than cubic. As explained in Remark 7.8, it holds that $\mathrm{Adv}_s^2(f) \le  n^2$. Thus, one cannot expect to obtain a lower bound that is better than cubic by combining these measures with Andreev's argument.''
+\item The inner function is measured by $\mathrm{ADV}_+(g)^2$, not by $L(g)$ or $L_{\mathrm{hf}}(g)$. The KRW conjecture for arbitrary inner functions, and its hazard-free form in \cite{LS25}, do not follow. The bound is close to the composition upper bound only for inner functions with $\mathrm{ADV}_+(g)^2$ close to $L(g)$, respectively $L_{\mathrm{hf}}(g)$ (for example $\mathrm{XOR}_m$, $\mathrm{AND}_m$, $\mathrm{OR}_m$, $h_s$).
+\item Signed adversary matrices. The proof does not extend to the general (negative-weight) adversary bound of \cite{HLS07} or to $\mathrm{\max PI}$ of \cite{LLS06}. Lemma 4.1 holds for every real symmetric $\Gamma $ with zero diagonal, but non-negativity is needed in two places. It is used in Lemma 4.3 and in the definition of the chain: with a signed $\Gamma $ the construction of Section 4.2 does not in general give a probability distribution $\nu $. And it is used in the step of Lemma 4.5(b) that adds the diagonal terms $i = j$: for a normalised signed matrix on $\mathrm{XOR}_3$ (weight $+1$ at Hamming distance 1, $-1$ at distance 3) the off-diagonal sum exceeds the full inner product in computed examples.
+\item Circuits. The statements are about formulas (trees). For circuits with unbounded fan-out, $C(f \diamond  g) \le  C(f) + k \cdot  C(g)$, so a product lower bound is false. The tree structure is used in Lemma 4.1 (a shared gate would be charged once per path) and in the count $\sum _p s_p \le  d \cdot  s$ of Section 4.5.
+\item General hiding projections. The absence of a factor in the number of new variables is specific to products of independent projections of disjoint blocks. For general $q$-hiding projections a factor of at least $m^2$ (in the notation of \cite{FMT23}) is necessary by \cite[Remark 3.14]{FMT23}; a finite instance in which the inequality of Theorem A$'$ fails is in Section 5.1.
+\item Inner $\mathrm{XOR}_m$ and $\mathrm{Maj}_m$. For standard formulas and the inner function $\mathrm{XOR}_m$, the known statement \cite[Lemma 7.1]{Tal14} has a constant loss and is stronger than Theorem K2; for the inner function $\mathrm{Maj}_m$, the known statement \cite[Theorem 3.1]{GTT19} is asymptotically stronger (Section 5.3).
+\item Projections along pairs with equal values of $g$ do not commute with the hazard-free extension (Section 4.3). The saturation argument of Lemma 4.4(b) also uses that $g$ has a two-element range.
+\item The constant obtained is $C = 9$ (Remark 3.3). What a constant of this size means for concrete parameters has not been examined, and nothing is claimed for parameters of practical size.
+\item No priority claim is made, and the literature search has the stated range (Section 5.4). The extension proved here is not posed as a question in \cite{FMT23} or in the citing papers we read.
+\end{itemize}
+
+
+\section{Relation to the note on composition with parity}
+
+The note \cite{HFX} treats the inner function $\mathrm{XOR}_m$ for hazard-free formulas. It contains a composition bound proved without external theorems, whose loss factor $2^{C_P\sqrt{k + \log_2 (m+1)}}$ depends on the number $k$ of outer variables ($C_P$ an absolute constant, not the constant $C$ of this note), and a composition bound with a polylogarithmic loss factor $(\log_2  2k)^2 (\log_2  2m)^{3/2}/c$ that relies on Håstad's shrinkage theorem \cite[Theorem 7.1]{Has98}.
+
+Since $\mathrm{ADV}_+(\mathrm{XOR}_m) = m$, Theorem K1 with $g = \mathrm{XOR}_m$ reads
+
+\[L_{\mathrm{hf}}(f \diamond  \mathrm{XOR}_m) \ge  L_{\mathrm{hf}}(f) \cdot  m^2 / 2^{C\sqrt{\log_2 (L_{\mathrm{hf}}(f) \cdot  m^2 + 1)}}\text{.}\]
+
+Its loss is a function of the product $L_{\mathrm{hf}}(f) \cdot  m^2$. The proofs differ: \cite{HFX} uses $q$-fixing random restrictions and conditional probabilities, and a factor depending on $k$ appears there before it is absorbed into the loss; the present proof uses Perron weights and operator norms, and no factor in $k$ appears. Lemma R and the three-valued balancing are the same in both notes.
+
+(a) Theorem K1 with $g = \mathrm{XOR}_m$ contains the first bound of \cite{HFX}, up to the value of the constant. For every non-constant $f$ on $k$ variables, the disjunction of all prime implicants is a hazard-free formula (a classical fact; see \cite{HFX}), so $L_{\mathrm{hf}}(f) \le  k \cdot  3^k$. Hence, with $T = L_{\mathrm{hf}}(f) \cdot  m^2$,
+
+\[\log_2 (T+1) \le  \log_2 (2 \cdot  k \cdot  3^k \cdot  m^2) = 1 + \log_2  k + k \log_2  3 + 2 \log_2  m \le  2.6 \cdot  (k + \log_2 (m+1))\text{,}\]
+
+using $1 + \log_2  k \le  k$ for $k \ge  1$. So $\sqrt{\log_2 (T+1)} \le  1.62 \cdot  \sqrt{k + \log_2 (m+1)}$, and Theorem K1 gives a bound of the same form with the constant $1.62 \cdot  C$.
+
+(b) The first bound of \cite{HFX} does not contain Theorem K1 with $g = \mathrm{XOR}_m$. For outer functions with $L_{\mathrm{hf}}(f)$ polynomial in $k$ (for example $f = \mathrm{XOR}_k$, or monotone $f$ with small monotone formula size) the loss in Theorem K1 is $2^{O(\sqrt{\log  k + \log  m})}$, while the loss in that bound is $2^{C_P\sqrt{k + \log_2 (m+1)}}$.
+
+(c) The second bound of \cite{HFX} and Theorem K1 are independent. For the inner function $\mathrm{XOR}_m$ the polylogarithmic loss is asymptotically the smaller one: $2^{C\sqrt{\log_2 (T+1)}}$ grows faster than every power of $\log  T$, and when $f$ depends on all $k$ variables, $L_{\mathrm{hf}}(f) \ge  k$, so $\log  T \ge  \log  k + 2 \log  m$. So Theorem K1 does not contain that bound. In the other direction, that bound concerns the inner function $\mathrm{XOR}_m$ only, and relies on an external theorem; it does not contain Theorem K1 for other inner functions. Since no values of the constants are compared, nothing is said here about a finite range of parameters.
+
+\section{Formalization status}
+
+There is no Lean formalization; the proofs are on paper only. The script \texttt{verify.py} checks small instances (Section 6(ix) and the examples of Sections 5.1–5.2), not the theorems.
+
